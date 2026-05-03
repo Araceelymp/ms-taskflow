@@ -1,5 +1,6 @@
 package cl.app.model;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
@@ -8,6 +9,7 @@ import lombok.*;
 @Getter
 @Setter
 @ToString
+
 public class Tarea {
 
     private Long id;
@@ -17,6 +19,6 @@ public class Tarea {
     private String estado;
     @NotBlank(message = "Prioridad es obligatorio")
     private String prioridad;
+    @NotBlank(message = "El responsable es obligatorio")
     private String responsable;
-
 }

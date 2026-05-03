@@ -4,6 +4,7 @@ import cl.app.model.Tarea;
 import cl.app.service.TareaService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,8 +23,9 @@ public class TareaController {
     }
 
     @PostMapping
-    public ResponseEntity<Tarea> crear(@Valid @RequestBody Tarea tarea){
-        return ResponseEntity.ok(tareaService.crear(tarea));
+    public ResponseEntity<Tarea> crear(@Valid @RequestBody Tarea tarea) {
+        Tarea nueva = tareaService.crear(tarea);
+        return new ResponseEntity<>(nueva, HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}")

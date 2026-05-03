@@ -10,6 +10,7 @@ import java.util.*;
 public class TareaRepository {
 
     private Map<Long, Tarea> data = new HashMap<>();
+    private long contadorId = 0;
 
     public List<Tarea> findAll(){
         return new ArrayList<>(data.values());
@@ -20,6 +21,10 @@ public class TareaRepository {
     }
 
     public Tarea save(Tarea tarea){
+        if (tarea.getId() == null){
+            contadorId++;
+            tarea.setId(contadorId);
+        }
         data.put(tarea.getId(), tarea);
         return tarea;
     }
